@@ -204,6 +204,36 @@ The project includes 23 statistical visualizations covering:
 
 [Explore all visualizations](visualizations/)
 
+
+### Market Distribution by Borough
+
+![Listings by Borough](visualizations/06_bar_borough.png)
+
+### Market Share by Room Type
+
+![Room Type Distribution](visualizations/07_pie_room_type.png)
+
+### Log-Transformed Price Distribution
+
+![Log Price Distribution](visualizations/02_hist_log_price.png)
+
+### Price Distribution After Outlier Filtering
+
+![Filtered Price Distribution](visualizations/19_hist_filtered_price.png)
+
+### Pricing Comparison by Room Type
+
+![Price by Room Type](visualizations/20_boxplot_filtered_room_type.png)
+
+### Geographic Market Segmentation
+
+![Room Type vs Borough](visualizations/17_mosaic_room_type_borough.png)
+
+### Final Regression Model Diagnostics
+
+![Regression Diagnostics](visualizations/22_mrm_log_filtered_diagnostics.png)
+
+
 ## Business Recommendations
 
 - Benchmark prices against comparable listings within the same room type and borough.
