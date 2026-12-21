@@ -1,0 +1,307 @@
+================================================================================ 
+MSBA205 GROUP PROJECT: NYC AIRBNB PRICE ANALYSIS RESULTS
+Authors: Anagha Kuzikktil & Matthew Moreno
+================================================================================ 
+
+DATASET OVERVIEW
+Original rows: 20758 
+Cleaned rows: 20758 
+Filtered rows: 15892 
+
+================================================================================ 
+DESCRIPTIVE STATISTICS
+================================================================================ 
+
+Price Summary:
+    Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
+    10.0     80.0    125.0    187.8    199.0 100000.0 
+
+Room Type Counts:
+
+   Private room Entire home/apt      Hotel room     Shared room 
+           8804           11549             112             293 
+
+Borough Counts:
+
+        Bronx      Brooklyn     Manhattan        Queens Staten Island 
+          949          7719          8038          3761           291 
+
+ ================================================================================ 
+CORRELATION AND SRM
+================================================================================ 
+
+	Pearson's product-moment correlation
+
+data:  airbnb$price and airbnb$reviews_per_month
+t = -1.4288, df = 20756, p-value = 0.1531
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ -0.023517464  0.003687441
+sample estimates:
+         cor 
+-0.009916847 
+
+
+Call:
+lm(formula = price ~ reviews_per_month, data = airbnb)
+
+Residuals:
+   Min     1Q Median     3Q    Max 
+  -183   -107    -62      9  99811 
+
+Coefficients:
+                  Estimate Std. Error t value Pr(>|t|)    
+(Intercept)        194.475      8.507  22.860   <2e-16 ***
+reviews_per_month   -5.325      3.727  -1.429    0.153    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1023 on 20756 degrees of freedom
+Multiple R-squared:  9.834e-05,	Adjusted R-squared:  5.017e-05 
+F-statistic: 2.041 on 1 and 20756 DF,  p-value: 0.1531
+
+
+ ================================================================================ 
+MULTIPLE REGRESSION MODELS
+================================================================================ 
+
+MRM: Price Response
+
+Call:
+lm(formula = price ~ reviews_per_month + bedrooms_num + baths_num + 
+    beds_num + neighbourhood_group + room_type + rating_num, 
+    data = airbnb)
+
+Residuals:
+   Min     1Q Median     3Q    Max 
+  -802    -83    -36     15  99859 
+
+Coefficients:
+                                 Estimate Std. Error t value Pr(>|t|)    
+(Intercept)                       28.8659   145.2742   0.199 0.842500    
+reviews_per_month                 -4.4618     4.2383  -1.053 0.292476    
+bedrooms_num                      44.9446    14.4095   3.119 0.001817 ** 
+baths_num                         71.6965    20.8453   3.439 0.000584 ***
+beds_num                          18.1777    10.2728   1.769 0.076829 .  
+neighbourhood_groupBrooklyn       57.8395    41.6725   1.388 0.165169    
+neighbourhood_groupManhattan      93.9406    42.0150   2.236 0.025373 *  
+neighbourhood_groupQueens          0.2442    43.8794   0.006 0.995559    
+neighbourhood_groupStaten Island -16.3293    79.6997  -0.205 0.837664    
+room_typeEntire home/apt          23.9631    19.1695   1.250 0.211293    
+room_typeHotel room              245.7116   120.9180   2.032 0.042164 *  
+room_typeShared room              -1.1360    74.2769  -0.015 0.987798    
+rating_num                       -17.0514    29.4898  -0.578 0.563128    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1116 on 16984 degrees of freedom
+  (3761 observations deleted due to missingness)
+Multiple R-squared:  0.006772,	Adjusted R-squared:  0.00607 
+F-statistic:  9.65 on 12 and 16984 DF,  p-value: < 2.2e-16
+
+
+MRM: Log Price Response
+
+Call:
+lm(formula = log_price ~ reviews_per_month + bedrooms_num + baths_num + 
+    beds_num + neighbourhood_group + room_type + rating_num, 
+    data = airbnb)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-4.6546 -0.3498 -0.0433  0.2993  7.2011 
+
+Coefficients:
+                                  Estimate Std. Error t value Pr(>|t|)    
+(Intercept)                       2.642094   0.069661  37.928  < 2e-16 ***
+reviews_per_month                 0.011925   0.002032   5.868 4.51e-09 ***
+bedrooms_num                      0.163151   0.006910  23.612  < 2e-16 ***
+baths_num                         0.115845   0.009996  11.590  < 2e-16 ***
+beds_num                          0.088690   0.004926  18.005  < 2e-16 ***
+neighbourhood_groupBrooklyn       0.212732   0.019982  10.646  < 2e-16 ***
+neighbourhood_groupManhattan      0.449171   0.020147  22.295  < 2e-16 ***
+neighbourhood_groupQueens         0.053766   0.021041   2.555   0.0106 *  
+neighbourhood_groupStaten Island -0.034340   0.038217  -0.899   0.3689    
+room_typeEntire home/apt          0.465793   0.009192  50.674  < 2e-16 ***
+room_typeHotel room               0.926949   0.057982  15.987  < 2e-16 ***
+room_typeShared room             -0.070186   0.035617  -1.971   0.0488 *  
+rating_num                        0.250328   0.014141  17.703  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.535 on 16984 degrees of freedom
+  (3761 observations deleted due to missingness)
+Multiple R-squared:  0.4067,	Adjusted R-squared:  0.4063 
+F-statistic: 970.3 on 12 and 16984 DF,  p-value: < 2.2e-16
+
+
+Filtered MRM: Price Response
+
+Call:
+lm(formula = price ~ reviews_per_month + bedrooms_num + baths_num + 
+    beds_num + neighbourhood_group + room_type + rating_num, 
+    data = airbnb_clean)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-203.72  -40.34  -12.12   29.99  300.60 
+
+Coefficients:
+                                 Estimate Std. Error t value Pr(>|t|)    
+(Intercept)                      -90.3118     8.1170 -11.126  < 2e-16 ***
+reviews_per_month                  1.4898     0.2313   6.441 1.22e-10 ***
+bedrooms_num                      18.1209     0.8276  21.897  < 2e-16 ***
+baths_num                          6.6430     1.3245   5.016 5.35e-07 ***
+beds_num                          12.3678     0.6155  20.094  < 2e-16 ***
+neighbourhood_groupBrooklyn       24.1631     2.2606  10.689  < 2e-16 ***
+neighbourhood_groupManhattan      43.9427     2.2895  19.193  < 2e-16 ***
+neighbourhood_groupQueens          7.2939     2.3776   3.068  0.00216 ** 
+neighbourhood_groupStaten Island  -4.8110     4.3191  -1.114  0.26534    
+room_typeEntire home/apt          48.5084     1.0645  45.568  < 2e-16 ***
+room_typeHotel room              110.1041     7.0288  15.665  < 2e-16 ***
+room_typeShared room              -0.8076     4.0315  -0.200  0.84124    
+rating_num                        25.5361     1.6281  15.684  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 59.89 on 15879 degrees of freedom
+Multiple R-squared:  0.3424,	Adjusted R-squared:  0.3419 
+F-statistic: 689.1 on 12 and 15879 DF,  p-value: < 2.2e-16
+
+
+Filtered MRM: Log Price Response
+
+Call:
+lm(formula = log_price ~ reviews_per_month + bedrooms_num + baths_num + 
+    beds_num + neighbourhood_group + room_type + rating_num, 
+    data = airbnb_clean)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-3.00989 -0.30699 -0.01394  0.29426  1.80540 
+
+Coefficients:
+                                  Estimate Std. Error t value Pr(>|t|)    
+(Intercept)                       3.011197   0.059873  50.293  < 2e-16 ***
+reviews_per_month                 0.018129   0.001706  10.627  < 2e-16 ***
+bedrooms_num                      0.113300   0.006104  18.561  < 2e-16 ***
+baths_num                        -0.009096   0.009770  -0.931  0.35183    
+beds_num                          0.088934   0.004540  19.588  < 2e-16 ***
+neighbourhood_groupBrooklyn       0.196713   0.016675  11.797  < 2e-16 ***
+neighbourhood_groupManhattan      0.345666   0.016888  20.468  < 2e-16 ***
+neighbourhood_groupQueens         0.056432   0.017538   3.218  0.00129 ** 
+neighbourhood_groupStaten Island -0.016210   0.031859  -0.509  0.61089    
+room_typeEntire home/apt          0.442974   0.007852  56.414  < 2e-16 ***
+room_typeHotel room               0.807302   0.051846  15.571  < 2e-16 ***
+room_typeShared room             -0.063809   0.029737  -2.146  0.03191 *  
+rating_num                        0.210736   0.012010  17.547  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.4417 on 15879 degrees of freedom
+Multiple R-squared:  0.3801,	Adjusted R-squared:  0.3796 
+F-statistic: 811.4 on 12 and 15879 DF,  p-value: < 2.2e-16
+
+
+ ================================================================================ 
+CATEGORICAL TESTS
+================================================================================ 
+
+T-Test: Entire Home/Apt vs Private Room
+
+	Welch Two Sample t-test
+
+data:  price by room_type
+t = -5.0686, df = 9244.3, p-value = 4.085e-07
+alternative hypothesis: true difference in means between group Private room and group Entire home/apt is not equal to 0
+95 percent confidence interval:
+ -115.99065  -51.29514
+sample estimates:
+   mean in group Private room mean in group Entire home/apt 
+                     139.5174                      223.1603 
+
+
+ANOVA: Room Type
+               Df    Sum Sq  Mean Sq F value   Pr(>F)    
+room_type       3 4.104e+07 13679793    13.1 1.53e-08 ***
+Residuals   20754 2.167e+10  1044288                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Tukey: Room Type
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = price ~ room_type, data = airbnb)
+
+$room_type
+                                   diff        lwr       upr     p adj
+Entire home/apt-Private room   83.64290   46.49650 120.78929 0.0000000
+Hotel room-Private room       275.53619   25.87519 525.19720 0.0237027
+Shared room-Private room       16.76931 -139.14644 172.68506 0.9926344
+Hotel room-Entire home/apt    191.89330  -57.39472 441.18132 0.1964214
+Shared room-Entire home/apt   -66.87358 -222.19139  88.44422 0.6857082
+Shared room-Hotel room       -258.76688 -550.44201  32.90825 0.1028625
+
+
+Bonferroni: Room Type
+
+	Pairwise comparisons using t tests with pooled SD 
+
+data:  airbnb$price and airbnb$room_type 
+
+                Private room Entire home/apt Hotel room
+Entire home/apt 4.4e-08      -               -         
+Hotel room      0.027        0.288           -         
+Shared room     1.000        1.000           0.136     
+
+P value adjustment method: bonferroni 
+
+ANOVA: Borough
+                       Df    Sum Sq Mean Sq F value   Pr(>F)    
+neighbourhood_group     4 3.299e+07 8248445   7.895 2.35e-06 ***
+Residuals           20753 2.168e+10 1044726                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Chi-Square: Room Type vs Borough
+
+	Pearson's Chi-squared test
+
+data:  contingency_room_borough
+X-squared = 884.87, df = 12, p-value < 2.2e-16
+
+
+ANCOVA
+                     Df    Sum Sq Mean Sq F value   Pr(>F)    
+room_type             3 2.561e+07 8537040   6.827 0.000136 ***
+rating_num            1 7.470e+05  746962   0.597 0.439614    
+reviews_per_month     1 1.356e+06 1355658   1.084 0.297803    
+Residuals         17000 2.126e+10 1250524                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+3752 observations deleted due to missingness
+
+ ================================================================================ 
+COMPARISON TABLE
+================================================================================ 
+                   Metric Full_Data     Filtered_Data
+1             Sample Size     20758             15892
+2              Mean Price   $187.78           $135.45
+3            Median Price      $125              $120
+4      Standard Deviation   $1022.8            $73.83
+5           SRM R-squared     0.01% See full-data SRM
+6           MRM R-squared     0.68%            34.24%
+7       Log MRM R-squared    40.67%            38.01%
+8 Room Type ANOVA p-value 1.527e-08         < 2.2e-16
+9      Chi-Square p-value < 2.2e-16         < 2.2e-16
+
+ ================================================================================ 
+NOTES FOR REPORT AND PPT
+================================================================================ 
+1. Use Price as the main response variable.
+2. Use Log Price as a supporting model because Price is right-skewed.
+3. Discuss assumptions using the saved diagnostic plots.
+4. Discuss VIF for multicollinearity in MRM.
+5. Discuss Chi-square expected counts.
+6. Create the model diagram or flowchart separately for the report/PPT.
